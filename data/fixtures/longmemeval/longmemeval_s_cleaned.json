@@ -1,0 +1,18 @@
+[
+  {
+    "question_id": "q_s_1",
+    "question_type": "single-session-user",
+    "question": "What city does the user live in?",
+    "answer": "The user lives in Shanghai.",
+    "question_date": "2024/05/20 (Mon) 10:00",
+    "haystack_session_ids": ["sess_s_1"],
+    "haystack_dates": ["2024/05/20 (Mon) 09:00"],
+    "haystack_sessions": [
+      [
+        {"role": "user", "content": "I live in Shanghai.", "has_answer": true},
+        {"role": "assistant", "content": "Thanks, you live in Shanghai."}
+      ]
+    ],
+    "answer_session_ids": ["sess_s_1"]
+  }
+]

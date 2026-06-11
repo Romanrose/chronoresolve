@@ -1,0 +1,24 @@
+{
+  "queries": [
+    {
+      "dialog_id": "d1",
+      "query_id": "q1",
+      "query": "Where does the user live now?",
+      "answer": "The user lives in Shanghai.",
+      "evidence": [
+        "The user lives in Shanghai.",
+        "The assistant remembers the user moved recently."
+      ]
+    },
+    {
+      "dialog_id": "d2",
+      "query_id": "q2",
+      "query": "What food does the user currently prefer?",
+      "answer": "The user currently prefers noodles.",
+      "evidence": [
+        "The user used to like rice.",
+        "The user currently prefers noodles."
+      ]
+    }
+  ]
+}

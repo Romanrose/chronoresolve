@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chronoresolve"
+version = "0.1.0"
+description = "Remote-first research scaffold for ChronoResolve"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "pyyaml>=6.0",
+  "pydantic>=2.9",
+  "networkx>=3.3",
+]
+
+[project.optional-dependencies]
+ml = [
+  "torch>=2.5,<2.7",
+  "transformers>=4.55,<5.0",
+  "accelerate>=1.10",
+  "sentence-transformers>=4.1,<5.0",
+]
+serve = [
+  "vllm==0.8.5 ; sys_platform == 'linux' and python_version >= '3.12'",
+]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.12.10",
+]
+
+[project.scripts]
+chronoresolve-prepare = "chronoresolve.prepare:main"
+chronoresolve-run-baseline = "chronoresolve.run_baseline:main"
+chronoresolve-run-chronoresolve = "chronoresolve.run_chronoresolve:main"
+chronoresolve-run-suite = "chronoresolve.run_suite:main"
+chronoresolve-download-longmemeval = "chronoresolve.download_longmemeval:main"
+chronoresolve-summarize-results = "chronoresolve.summarize_results:main"
+chronoresolve-summarize-ablations = "chronoresolve.summarize_ablations:main"
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+markers = [
+  "unit: unit tests",
+  "smoke: smoke tests",
+]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = [".venv-test"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
